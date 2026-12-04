@@ -490,7 +490,7 @@ class SparsePrimeIndexOnlyEnotsWolleyGenerator:
 
 def make_sparse_prime_index_only_enots_wolley_definition(
     *,
-    id: str,
+    x_number: str,
     family: PrimeIndexFamily,
     name: str,
     aliases: tuple[str, ...] = (),
@@ -500,7 +500,7 @@ def make_sparse_prime_index_only_enots_wolley_definition(
 
     _validate_family(family)
     return SequenceDefinition[int](
-        id=id,
+        x_number=x_number,
         oeis=None,
         name=name,
         aliases=aliases,
@@ -515,7 +515,7 @@ def make_sparse_prime_index_only_enots_wolley_definition(
 
 
 SQUARE_INDEX_PRIME_ONLY_ENOTS_WOLLEY = make_sparse_prime_index_only_enots_wolley_definition(
-    id="X000012",
+    x_number="X000012",
     family="square",
     name="Square-index-prime-only Enots--Wolley",
     aliases=(
@@ -531,7 +531,7 @@ SQUARE_INDEX_PRIME_ONLY_ENOTS_WOLLEY = make_sparse_prime_index_only_enots_wolley
 
 POWER_OF_TWO_INDEX_PRIME_ONLY_ENOTS_WOLLEY = (
     make_sparse_prime_index_only_enots_wolley_definition(
-        id="X000013",
+        x_number="X000013",
         family="power_of_two",
         name="Power-of-two-index-prime-only Enots--Wolley",
         aliases=(
@@ -547,7 +547,7 @@ POWER_OF_TWO_INDEX_PRIME_ONLY_ENOTS_WOLLEY = (
 )
 
 SELF_POWER_INDEX_PRIME_ONLY_ENOTS_WOLLEY = make_sparse_prime_index_only_enots_wolley_definition(
-    id="X000014",
+    x_number="X000014",
     family="self_power",
     name="Self-power-index-prime-only Enots--Wolley",
     aliases=(

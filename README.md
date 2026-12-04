@@ -53,18 +53,19 @@ files is intentionally not a package concern.
 live under:
 
 ```text
-$XDG_CACHE_HOME/lex-earliest-seqs/
+$XDG_CACHE_HOME/lex-earliest-seqs/v3/
 ```
 
 or, when `XDG_CACHE_HOME` is unset:
 
 ```text
-~/.cache/lex-earliest-seqs/
+~/.cache/lex-earliest-seqs/v3/
 ```
 
 Writes use a temporary file followed by an atomic replace. Sequence definitions
 carry generator and definition versions so incompatible caches are rejected
-rather than silently reused.
+rather than silently reused. Cache filenames use the sequence's X-number.
+A custom `--cache-dir` is the parent of the versioned directory.
 
 ### Incidence chronology tables
 
@@ -81,12 +82,21 @@ a projection or renderer cannot change sequence generation.
 
 ### Built-in sequence zoo
 
-| ID | Name | Useful aliases | Projection |
+Each sequence has a project X-number, an optional OEIS A-number, a name,
+aliases, and a description. The X-number identifies the sequence across CLI
+commands and cached runs. Use `list` for the current catalog and `info` to
+inspect a sequence by X-number, A-number, or alias.
+
+| X-number | OEIS | Name | Example alias |
 | --- | --- | --- | --- |
-| `A336957` | Enots--Wolley | `ew`, `enots-wolley` | `prime-exponents` |
-| `A338833` | Binary Enots--Wolley | `bew`, `binary-ew` | `binary-digits` |
-| `A357578` | XOR-popcount | `xorpop`, `xor-pop` | `binary-digits` |
-| `A399457` | Forced-squarefree Enots--Wolley | `squarefree-ew`, `forced-squarefree-ew` | `prime-exponents` |
+| `X000000` | `A336957` | Enots--Wolley | `ew` |
+| `X000001` | `A338833` | Binary Enots--Wolley | `bew` |
+| `X000002` | `A399457` | Forced-squarefree Enots--Wolley | `squarefree-ew` |
+| `X000004` | `A399694` | Biprimary Enots--Wolley | `biprimary-ew` |
+| `X000018` | `A357578` | XOR-popcount | `xorpop` |
+
+See [Sequence identifiers](SEQUENCE_IDS.md) for the full catalog and the
+mapping from previous IDs.
 
 The built-ins use sequence-specific candidate enumeration rather than relying
 on a generic brute-force scanner:
@@ -276,7 +286,7 @@ Iterate over the registry to discover definitions programmatically:
 from lex_earliest_seqs import registry
 
 for definition in registry:
-    print(definition.id, definition.name, tuple(definition.projections))
+    print(definition.x_number, definition.name, tuple(definition.projections))
 ```
 
 ### Positions, subscripts, and records
@@ -442,9 +452,10 @@ class Generator:
 
 
 MY_SEQUENCE = SequenceDefinition(
-    id="my-sequence",
+    x_number="X900000",
     name="My sequence",
     aliases=("mine",),
+    description="The positive integers in natural order.",
     generator_factory=Generator,
     generator_version=1,
     definition_version=1,
@@ -484,7 +495,7 @@ By default it reads:
 and writes:
 
 ```text
-~/.cache/lex-earliest-seqs/A336957.pkl
+~/.cache/lex-earliest-seqs/v3/X000000.pkl
 ```
 
 If the native target already exists, pass `--force`. This migration code is

@@ -154,7 +154,7 @@ class BinaryEnotsWolleyGenerator:
 
 
 BINARY_ENOTS_WOLLEY = SequenceDefinition[int](
-    id="A338833",
+    x_number="X000001",
     oeis="A338833",
     name="Binary Enots--Wolley",
     aliases=("binary-ew", "bew"),

@@ -356,7 +356,7 @@ class FactorRestrictedEnotsWolleyGenerator:
 
 def make_factor_restricted_enots_wolley_definition(
     *,
-    id: str,
+    x_number: str,
     name: str,
     policy: EWFactorPolicy,
     aliases: tuple[str, ...] = (),
@@ -388,7 +388,7 @@ def make_factor_restricted_enots_wolley_definition(
         )
 
     return FactorRestrictedEnotsWolleyDefinition(
-        id=id,
+        x_number=x_number,
         oeis=oeis,
         name=name,
         aliases=aliases,

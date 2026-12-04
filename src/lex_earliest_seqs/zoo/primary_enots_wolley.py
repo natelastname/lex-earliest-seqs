@@ -8,41 +8,41 @@ from .factor_restricted_enots_wolley import (
 )
 from .squarefree_semiprime_enots_wolley import SQUAREFREE_SEMIPRIME_ENOTS_WOLLEY
 
-# X000000 is the squarefree omega={2} member and has its own specialized
+# X000003 is the squarefree omega={2} member and has its own specialized
 # closed-form generator. The remaining five requested members use the generic
 # optimized persistent-stream generator.
 
-X000001_POLICY = EWFactorPolicy(
+BIPRIMARY_POLICY = EWFactorPolicy(
     allowed_omega=frozenset({2}),
     squarefree=False,
 )
 
-X000002_POLICY = EWFactorPolicy(
+TRIPRIMARY_POLICY = EWFactorPolicy(
     allowed_omega=frozenset({2, 3}),
     squarefree=False,
 )
 
-X000003_POLICY = EWFactorPolicy(
+SQUAREFREE_TRIPRIMARY_POLICY = EWFactorPolicy(
     allowed_omega=frozenset({2, 3}),
     squarefree=True,
 )
 
-X000004_POLICY = EWFactorPolicy(
+EXACT_TRIPRIMARY_POLICY = EWFactorPolicy(
     allowed_omega=frozenset({3}),
     squarefree=False,
 )
 
-X000005_POLICY = EWFactorPolicy(
+SQUAREFREE_EXACT_TRIPRIMARY_POLICY = EWFactorPolicy(
     allowed_omega=frozenset({3}),
     squarefree=True,
 )
 
 
 BIPRIMARY_ENOTS_WOLLEY = make_factor_restricted_enots_wolley_definition(
-    id="X000001",
-    oeis=None,
+    x_number="X000004",
+    oeis="A399694",
     name="Biprimary Enots--Wolley",
-    policy=X000001_POLICY,
+    policy=BIPRIMARY_POLICY,
     aliases=(
         "biprimary-ew",
         "biprimary-enots-wolley",
@@ -58,10 +58,10 @@ BIPRIMARY_ENOTS_WOLLEY = make_factor_restricted_enots_wolley_definition(
 )
 
 TRIPRIMARY_ENOTS_WOLLEY = make_factor_restricted_enots_wolley_definition(
-    id="X000002",
+    x_number="X000005",
     oeis=None,
     name="Triprimary Enots--Wolley",
-    policy=X000002_POLICY,
+    policy=TRIPRIMARY_POLICY,
     aliases=(
         "triprimary-ew",
         "triprimary-enots-wolley",
@@ -77,10 +77,10 @@ TRIPRIMARY_ENOTS_WOLLEY = make_factor_restricted_enots_wolley_definition(
 )
 
 SQUAREFREE_TRIPRIMARY_ENOTS_WOLLEY = make_factor_restricted_enots_wolley_definition(
-    id="X000003",
+    x_number="X000007",
     oeis=None,
     name="Squarefree triprimary Enots--Wolley",
-    policy=X000003_POLICY,
+    policy=SQUAREFREE_TRIPRIMARY_POLICY,
     aliases=(
         "squarefree-triprimary-ew",
         "squarefree-triprimary-enots-wolley",
@@ -95,10 +95,10 @@ SQUAREFREE_TRIPRIMARY_ENOTS_WOLLEY = make_factor_restricted_enots_wolley_definit
 )
 
 EXACT_TRIPRIMARY_ENOTS_WOLLEY = make_factor_restricted_enots_wolley_definition(
-    id="X000004",
+    x_number="X000006",
     oeis=None,
     name="Exact-triprimary Enots--Wolley",
-    policy=X000004_POLICY,
+    policy=EXACT_TRIPRIMARY_POLICY,
     aliases=(
         "exact-triprimary-ew",
         "exact-triprimary-enots-wolley",
@@ -115,10 +115,10 @@ EXACT_TRIPRIMARY_ENOTS_WOLLEY = make_factor_restricted_enots_wolley_definition(
 
 SQUAREFREE_EXACT_TRIPRIMARY_ENOTS_WOLLEY = (
     make_factor_restricted_enots_wolley_definition(
-        id="X000005",
+        x_number="X000008",
         oeis=None,
         name="Squarefree exact-triprimary Enots--Wolley",
-        policy=X000005_POLICY,
+        policy=SQUAREFREE_EXACT_TRIPRIMARY_POLICY,
         aliases=(
             "squarefree-exact-triprimary-ew",
             "squarefree-exact-triprimary-enots-wolley",
@@ -137,7 +137,7 @@ PRIMARY_ENOTS_WOLLEY_DEFINITIONS = (
     SQUAREFREE_SEMIPRIME_ENOTS_WOLLEY,
     BIPRIMARY_ENOTS_WOLLEY,
     TRIPRIMARY_ENOTS_WOLLEY,
-    SQUAREFREE_TRIPRIMARY_ENOTS_WOLLEY,
     EXACT_TRIPRIMARY_ENOTS_WOLLEY,
+    SQUAREFREE_TRIPRIMARY_ENOTS_WOLLEY,
     SQUAREFREE_EXACT_TRIPRIMARY_ENOTS_WOLLEY,
 )

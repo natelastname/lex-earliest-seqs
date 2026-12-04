@@ -1,4 +1,4 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import pytest
 
@@ -17,7 +17,7 @@ class CountingGenerator:
 
 def definition() -> SequenceDefinition[int]:
     return SequenceDefinition(
-        id="counting",
+        x_number="X000042",
         name="Counting",
         aliases=("count",),
         generator_factory=CountingGenerator,
@@ -37,10 +37,18 @@ def test_position_subscript_and_object_rank_are_distinct_fields():
 
 def test_registry_resolves_id_name_and_alias():
     sequence_registry = SequenceRegistry()
-    sequence_registry.register(definition())
-    assert sequence_registry.resolve("COUNTING").id == "counting"
-    assert sequence_registry.resolve("Counting").id == "counting"
-    assert sequence_registry.resolve("count").id == "counting"
+    item = replace(definition(), oeis="A000027")
+    sequence_registry.register(item)
+
+    for lookup in ("x000042", " a000027 ", "Counting", "count"):
+        assert sequence_registry.resolve(lookup) is item
+
+
+def test_sequence_definition_validates_x_number_and_oeis():
+    with pytest.raises(ValueError, match="x_number"):
+        replace(definition(), x_number="A000027")
+    with pytest.raises(ValueError, match="oeis"):
+        replace(definition(), oeis="X000042")
 
 
 def test_invalid_subscript_fails():

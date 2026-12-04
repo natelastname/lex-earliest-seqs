@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import os
 import pickle
-import re
 import tempfile
 from dataclasses import dataclass, fields, is_dataclass
 from pathlib import Path
@@ -13,7 +12,7 @@ from typing import BinaryIO, Generic, TypeVar
 from .core import ProgressCallback, SequenceDefinition, SequenceGenerator, SequenceRun
 
 ObjectT = TypeVar("ObjectT")
-CACHE_FORMAT_VERSION = 2
+CACHE_FORMAT_VERSION = 3
 GeneratorSchema = tuple[str, str, str, tuple[tuple[str, str], ...]]
 
 
@@ -71,10 +70,7 @@ def default_cache_dir() -> Path:
 
 
 def cache_filename(definition: SequenceDefinition[object]) -> str:
-    safe = re.sub(r"[^A-Za-z0-9_.-]+", "-", definition.id).strip("-.")
-    if not safe:
-        raise ValueError(f"sequence id cannot form a cache filename: {definition.id!r}")
-    return f"{safe}.pkl"
+    return f"{definition.x_number}.pkl"
 
 
 def cache_path_for(
@@ -82,7 +78,7 @@ def cache_path_for(
     cache_dir: str | os.PathLike[str] | None = None,
 ) -> Path:
     directory = Path(cache_dir) if cache_dir is not None else default_cache_dir()
-    return directory / cache_filename(definition)
+    return directory / f"v{CACHE_FORMAT_VERSION}" / cache_filename(definition)
 
 
 def _annotation_name(annotation: object) -> str:
@@ -141,7 +137,7 @@ def _validate_cached(
         raise CacheCompatibilityError("cache does not contain a CachedGenerator")
     expected = (
         CACHE_FORMAT_VERSION,
-        definition.id,
+        definition.x_number,
         definition.definition_version,
         definition.generator_version,
     )
@@ -204,7 +200,7 @@ def save_generator(
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     cached = CachedGenerator(
         cache_format=CACHE_FORMAT_VERSION,
-        definition_id=definition.id,
+        definition_id=definition.x_number,
         definition_version=definition.definition_version,
         generator_version=definition.generator_version,
         generator_schema=_generator_schema(generator),

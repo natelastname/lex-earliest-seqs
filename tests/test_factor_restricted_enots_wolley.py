@@ -62,7 +62,7 @@ def test_definition_factory_retains_policy_and_uses_optimized_generator_by_defau
         squarefree=False,
     )
     definition = make_factor_restricted_enots_wolley_definition(
-        id="X999999",
+        x_number="X999999",
         name="Test finite-omega EW",
         policy=policy,
     )

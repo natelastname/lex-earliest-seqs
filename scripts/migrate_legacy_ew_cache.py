@@ -37,10 +37,11 @@ def main(
         Historical enots-wolley-2 cache. Defaults to
         ``~/.cache/enots-wolley-2/terms-v1.pkl``.
     destination
-        Native cache path. Defaults to the normal A336957 cache path under
-        ``~/.cache/lex-earliest-seqs`` (or ``$XDG_CACHE_HOME``).
+        Native cache path. Defaults to
+        ``~/.cache/lex-earliest-seqs/v3/X000000.pkl`` (or the equivalent under
+        ``$XDG_CACHE_HOME``).
     force
-        Replace an existing native A336957 cache.
+        Replace an existing native Enots--Wolley cache.
     verify
         Load the newly written native pickle back and verify reconstructed state.
     progress

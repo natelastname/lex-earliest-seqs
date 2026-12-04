@@ -96,7 +96,7 @@ def _open(
 ):
     definition = registry.resolve(sequence)
     load_progress = (
-        _ProgressPrinter(f"load {definition.id}", "bytes") if progress else None
+        _ProgressPrinter(f"load {definition.x_number}", "bytes") if progress else None
     )
     return open_run(
         definition,
@@ -109,7 +109,7 @@ def _open(
 
 def _ensure(run, count: int, *, progress: bool) -> None:
     callback = (
-        _ProgressPrinter(f"compute {run.definition.id}", "terms")
+        _ProgressPrinter(f"compute {run.definition.x_number}", "terms")
         if progress
         else None
     )
@@ -171,7 +171,7 @@ def list_sequences() -> None:
 
     for definition in registry:
         oeis = f" [{definition.oeis}]" if definition.oeis else ""
-        print(f"{definition.id}{oeis}\t{definition.name}")
+        print(f"{definition.x_number}{oeis}\t{definition.name}")
 
 
 @app.command
@@ -185,16 +185,16 @@ def info(
     Parameters
     ----------
     sequence
-        Sequence ID, OEIS number, or registered alias.
+        Sequence X-number, OEIS A-number, or registered alias.
     cache_dir
         Override the pickle cache directory when reporting the cached term count.
     """
 
     definition = registry.resolve(sequence)
-    print(f"id: {definition.id}")
+    print(f"x-number: {definition.x_number}")
     print(f"name: {definition.name}")
-    if definition.oeis:
-        print(f"oeis: {definition.oeis}")
+    print(f"oeis: {definition.oeis or 'none'}")
+    print("aliases: " + (", ".join(definition.aliases) or "none"))
     print(f"offset: {definition.offset}")
     print(f"object space: {definition.object_space.key}")
     print(f"definition version: {definition.definition_version}")
@@ -230,7 +230,7 @@ def compute(
     Parameters
     ----------
     sequence
-        Sequence ID, OEIS number, or registered alias.
+        Sequence X-number, OEIS A-number, or registered alias.
     count
         Number of terms to ensure are available.
     cache_dir
@@ -252,7 +252,7 @@ def compute(
         progress=progress,
     )
     _ensure(run, count, progress=progress)
-    print(f"{run.definition.id}: cached/computed {count} terms")
+    print(f"{run.definition.x_number}: cached/computed {count} terms")
     if run.cache_path is not None:
         print(run.cache_path)
 
@@ -275,7 +275,7 @@ def terms(
     Parameters
     ----------
     sequence
-        Sequence ID, OEIS number, or registered alias.
+        Sequence X-number, OEIS A-number, or registered alias.
     count
         Number of terms to print or export.
     start_position
@@ -346,7 +346,7 @@ def table(
     Parameters
     ----------
     sequence
-        Sequence ID, OEIS number, or registered alias.
+        Sequence X-number, OEIS A-number, or registered alias.
     count
         Number of sequence terms to include.
     start_position

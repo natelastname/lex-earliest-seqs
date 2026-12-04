@@ -1,22 +1,28 @@
 from lex_earliest_seqs import registry
 
 
-def test_local_sequence_ids_are_contiguous_through_x000014():
-    local_ids = [definition.id for definition in registry if definition.id.startswith("X")]
-    assert local_ids == [f"X{index:06d}" for index in range(15)]
+def test_registered_sequences_have_x_numbers_in_project_order():
+    numbers = [definition.x_number for definition in registry]
+    assert numbers == [f"X{index:06d}" for index in range(len(numbers))]
 
 
-def test_repaired_sequence_families_have_canonical_ids_and_names():
+def test_oeis_numbers_are_optional_and_resolve_to_the_same_definition():
     expected = {
-        "X000006": "Every-second-prime Enots--Wolley",
-        "X000007": "Every-third-prime Enots--Wolley",
-        "X000008": "Every-fourth-prime Enots--Wolley",
-        "X000009": "Square-index-prime-only Enots--Wolley",
-        "X000010": "Power-of-two-index-prime-only Enots--Wolley",
-        "X000011": "Self-power-index-prime-only Enots--Wolley",
-        "X000012": "Full-return Enots--Wolley (2,3)",
-        "X000013": "Full-return Enots--Wolley (2,5)",
-        "X000014": "Full-return Enots--Wolley (3,5)",
+        "X000000": "A336957",
+        "X000001": "A338833",
+        "X000002": "A399457",
+        "X000004": "A399694",
+        "X000018": "A357578",
     }
 
-    assert {sequence_id: registry.resolve(sequence_id).name for sequence_id in expected} == expected
+    assert {item.x_number: item.oeis for item in registry if item.oeis} == expected
+    for x_number, oeis in expected.items():
+        assert registry.resolve(x_number) is registry.resolve(oeis)
+
+
+def test_builtins_have_descriptions_and_resolvable_aliases():
+    for definition in registry:
+        assert definition.description.strip()
+        assert definition.aliases
+        for alias in definition.aliases:
+            assert registry.resolve(alias) is definition

@@ -5,7 +5,7 @@ Examples:
     uv run python scripts/benchmark_factor_restricted.py --terms 100 500 1000
 
     uv run python scripts/benchmark_factor_restricted.py \
-      --ids X000001 X000002 X000004 \
+      --ids X000004 X000005 X000006 \
       --terms 1000 5000 \
       --compare-retirement
 
@@ -30,12 +30,12 @@ from lex_earliest_seqs.zoo.factor_restricted_enots_wolley import (
 )
 
 DEFAULT_IDS = (
-    "X000000",
-    "X000001",
-    "X000002",
     "X000003",
     "X000004",
     "X000005",
+    "X000006",
+    "X000007",
+    "X000008",
 )
 
 
@@ -98,7 +98,7 @@ def _verified_factories(
     _clear_factor_caches()
     reference = reference_factory()
     reference.extend_to(count)
-    _assert_equal(optimized, reference, label=f"{definition.id} optimized/reference")
+    _assert_equal(optimized, reference, label=f"{definition.x_number} optimized/reference")
 
     return optimized_factory, reference_factory
 
@@ -121,7 +121,7 @@ def _verified_retirement_factories(
     _clear_factor_caches()
     lazy = lazy_factory()
     lazy.extend_to(count)
-    _assert_equal(eager, lazy, label=f"{definition.id} eager/lazy retirement")
+    _assert_equal(eager, lazy, label=f"{definition.x_number} eager/lazy retirement")
 
     return eager_factory, lazy_factory
 
@@ -156,8 +156,8 @@ def _print_retirement_benchmark(args) -> None:
     print("| --- | ---: | ---: | ---: | ---: | :---: |")
 
     for sequence_id in args.ids:
-        if sequence_id == "X000000":
-            # X000000 uses its theorem-based closed-form generator in production;
+        if sequence_id == "X000003":
+            # X000003 uses its theorem-based closed-form generator in production;
             # this A/B comparison is specifically about the generic stream engine.
             continue
 

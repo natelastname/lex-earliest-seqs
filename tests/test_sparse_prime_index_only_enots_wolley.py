@@ -76,19 +76,19 @@ def test_policies_forbid_nonretained_prime_cofactors():
     ("sequence_id", "alias", "generator_type", "count"),
     [
         (
-            "X000009",
+            "X000012",
             "prime-coordinate-square-ew",
             SquareIndexPrimeOnlyEnotsWolleyGenerator,
             100,
         ),
         (
-            "X000010",
+            "X000013",
             "prime-coordinate-power-of-two-ew",
             PowerOfTwoIndexPrimeOnlyEnotsWolleyGenerator,
             100,
         ),
         (
-            "X000011",
+            "X000014",
             "prime-coordinate-self-power-ew",
             SelfPowerIndexPrimeOnlyEnotsWolleyGenerator,
             20,
@@ -347,9 +347,9 @@ def test_self_power_uses_pointer_pair_backend():
 
 
 def test_registered_definition_constants_have_expected_ids():
-    assert registry.resolve("X000009").id == "X000009"
-    assert registry.resolve("X000010").id == "X000010"
-    assert registry.resolve("X000011").id == "X000011"
+    assert registry.resolve("X000012").x_number == "X000012"
+    assert registry.resolve("X000013").x_number == "X000013"
+    assert registry.resolve("X000014").x_number == "X000014"
 
 
 def test_unknown_family_rejected():
