@@ -177,7 +177,7 @@ class ForcedSquarefreeEnotsWolleyGenerator:
 
 
 FORCED_SQUAREFREE_ENOTS_WOLLEY = SequenceDefinition[int](
-    id="A399457",
+    x_number="X000002",
     oeis="A399457",
     name="Forced-squarefree Enots--Wolley",
     aliases=(

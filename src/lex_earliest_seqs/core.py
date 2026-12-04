@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -48,7 +49,7 @@ class TermRecord(Generic[ObjectT]):
 class SequenceDefinition(Generic[ObjectT]):
     """Stable mathematical metadata plus factories and display projections."""
 
-    id: str
+    x_number: str
     name: str
     generator_factory: Callable[[], SequenceGenerator[ObjectT]]
     object_space: ObjectSpace[ObjectT]
@@ -61,8 +62,10 @@ class SequenceDefinition(Generic[ObjectT]):
     description: str = ""
 
     def __post_init__(self) -> None:
-        if not self.id.strip():
-            raise ValueError("sequence id must be non-empty")
+        if re.fullmatch(r"X[0-9]{6}", self.x_number) is None:
+            raise ValueError("x_number must be X followed by six digits")
+        if self.oeis is not None and re.fullmatch(r"A[0-9]{6}", self.oeis) is None:
+            raise ValueError("oeis must be A followed by six digits or None")
         if not self.name.strip():
             raise ValueError("sequence name must be non-empty")
         if self.generator_version < 1:
@@ -85,14 +88,14 @@ class SequenceRegistry:
         return name.strip().lower()
 
     def register(self, definition: SequenceDefinition[object]) -> None:
-        canonical = self._normalize(definition.id)
-        names = [definition.id, definition.name, *definition.aliases]
+        canonical = definition.x_number
+        names = [canonical, definition.name, *definition.aliases]
         if definition.oeis:
             names.append(definition.oeis)
         normalized = [self._normalize(name) for name in names]
 
         if canonical in self._definitions:
-            raise ValueError(f"sequence already registered: {definition.id}")
+            raise ValueError(f"sequence already registered: {canonical}")
         collisions = [name for name in normalized if name in self._aliases]
         if collisions:
             raise ValueError(f"sequence alias already registered: {collisions[0]}")
@@ -110,7 +113,7 @@ class SequenceRegistry:
         return self._definitions[canonical]
 
     def definitions(self) -> tuple[SequenceDefinition[object], ...]:
-        return tuple(sorted(self._definitions.values(), key=lambda item: item.id))
+        return tuple(self._definitions[key] for key in sorted(self._definitions))
 
     def __iter__(self) -> Iterator[SequenceDefinition[object]]:
         return iter(self.definitions())

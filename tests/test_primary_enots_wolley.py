@@ -13,45 +13,44 @@ from lex_earliest_seqs.zoo.factor_restricted_enots_wolley import (
     ReferenceFactorRestrictedEnotsWolleyGenerator,
 )
 from lex_earliest_seqs.zoo.primary_enots_wolley import (
-    X000001_POLICY,
-    X000002_POLICY,
-    X000003_POLICY,
-    X000004_POLICY,
-    X000005_POLICY,
+    BIPRIMARY_POLICY,
+    TRIPRIMARY_POLICY,
+    SQUAREFREE_TRIPRIMARY_POLICY,
+    EXACT_TRIPRIMARY_POLICY,
+    SQUAREFREE_EXACT_TRIPRIMARY_POLICY,
 )
-from lex_earliest_seqs.zoo.squarefree_semiprime_enots_wolley import X000000_POLICY
+from lex_earliest_seqs.zoo.squarefree_semiprime_enots_wolley import SQUAREFREE_SEMIPRIME_POLICY
 
 
 EXPECTED_POLICIES = {
-    "X000000": EWFactorPolicy(frozenset({2}), squarefree=True),
-    "X000001": EWFactorPolicy(frozenset({2}), squarefree=False),
-    "X000002": EWFactorPolicy(frozenset({2, 3}), squarefree=False),
-    "X000003": EWFactorPolicy(frozenset({2, 3}), squarefree=True),
-    "X000004": EWFactorPolicy(frozenset({3}), squarefree=False),
-    "X000005": EWFactorPolicy(frozenset({3}), squarefree=True),
+    "X000003": EWFactorPolicy(frozenset({2}), squarefree=True),
+    "X000004": EWFactorPolicy(frozenset({2}), squarefree=False),
+    "X000005": EWFactorPolicy(frozenset({2, 3}), squarefree=False),
+    "X000007": EWFactorPolicy(frozenset({2, 3}), squarefree=True),
+    "X000006": EWFactorPolicy(frozenset({3}), squarefree=False),
+    "X000008": EWFactorPolicy(frozenset({3}), squarefree=True),
 }
 
-GENERIC_IDS = ("X000001", "X000002", "X000003", "X000004", "X000005")
+GENERIC_IDS = ("X000004", "X000005", "X000007", "X000006", "X000008")
 
 
 @pytest.mark.parametrize(
     ("sequence_id", "policy"),
     [
-        ("X000000", X000000_POLICY),
-        ("X000001", X000001_POLICY),
-        ("X000002", X000002_POLICY),
-        ("X000003", X000003_POLICY),
-        ("X000004", X000004_POLICY),
-        ("X000005", X000005_POLICY),
+        ("X000003", SQUAREFREE_SEMIPRIME_POLICY),
+        ("X000004", BIPRIMARY_POLICY),
+        ("X000005", TRIPRIMARY_POLICY),
+        ("X000007", SQUAREFREE_TRIPRIMARY_POLICY),
+        ("X000006", EXACT_TRIPRIMARY_POLICY),
+        ("X000008", SQUAREFREE_EXACT_TRIPRIMARY_POLICY),
     ],
 )
 def test_all_six_factor_family_members_are_registered(sequence_id, policy):
     definition = registry.resolve(sequence_id)
     assert isinstance(definition, FactorRestrictedEnotsWolleyDefinition)
-    assert definition.oeis is None
     assert definition.factor_policy == policy == EXPECTED_POLICIES[sequence_id]
     assert "prime-exponents" in definition.projections
-    if sequence_id != "X000000":
+    if sequence_id != "X000003":
         assert definition.generator_version == 3
         assert isinstance(definition.generator_factory(), FactorRestrictedEnotsWolleyGenerator)
 
@@ -60,7 +59,7 @@ def test_all_six_factor_family_members_are_registered(sequence_id, policy):
     ("sequence_id", "alias", "prefix"),
     [
         (
-            "X000001",
+            "X000004",
             "biprimary-ew",
             [
                 1, 2, 6, 15, 35, 14, 12, 33, 55, 10,
@@ -69,7 +68,7 @@ def test_all_six_factor_family_members_are_registered(sequence_id, policy):
             ],
         ),
         (
-            "X000002",
+            "X000005",
             "triprimary-ew",
             [
                 1, 2, 6, 15, 35, 14, 12, 33, 55, 10,
@@ -78,7 +77,7 @@ def test_all_six_factor_family_members_are_registered(sequence_id, policy):
             ],
         ),
         (
-            "X000003",
+            "X000007",
             "squarefree-triprimary-ew",
             [
                 1, 2, 6, 15, 35, 14, 22, 33, 21, 70,
@@ -86,7 +85,7 @@ def test_all_six_factor_family_members_are_registered(sequence_id, policy):
             ],
         ),
         (
-            "X000004",
+            "X000006",
             "exact-triprimary-ew",
             [
                 1, 2, 30, 105, 1001, 286, 60, 255, 1309, 154,
@@ -94,7 +93,7 @@ def test_all_six_factor_family_members_are_registered(sequence_id, policy):
             ],
         ),
         (
-            "X000005",
+            "X000008",
             "squarefree-exact-triprimary-ew",
             [
                 1, 2, 30, 105, 1001, 286, 102, 255, 385, 154,
@@ -177,7 +176,7 @@ def test_generated_prefix_satisfies_full_definition_and_is_injective(sequence_id
         assert support - previous_support
 
 
-@pytest.mark.parametrize("sequence_id", ("X000001", "X000002", "X000004"))
+@pytest.mark.parametrize("sequence_id", ("X000004", "X000005", "X000006"))
 def test_each_reused_exact_support_is_served_in_numerical_queue_order(sequence_id):
     """Selected values on one support must form an initial exact-support queue."""
 
@@ -207,7 +206,7 @@ def test_each_reused_exact_support_is_served_in_numerical_queue_order(sequence_i
     assert checked > 0
 
 
-@pytest.mark.parametrize("sequence_id", ("X000003", "X000005"))
+@pytest.mark.parametrize("sequence_id", ("X000007", "X000008"))
 def test_squarefree_variants_never_reuse_an_exact_prime_support(sequence_id):
     definition = registry.resolve(sequence_id)
     generator = definition.generator_factory()
@@ -218,21 +217,21 @@ def test_squarefree_variants_never_reuse_an_exact_prime_support(sequence_id):
 
 
 def test_multiplicity_flag_changes_biprimary_sequence_at_term_seven():
-    nonsquarefree = open_run(registry.resolve("X000001"), use_cache=False)
-    squarefree = open_run(registry.resolve("X000000"), use_cache=False)
+    nonsquarefree = open_run(registry.resolve("X000004"), use_cache=False)
+    squarefree = open_run(registry.resolve("X000003"), use_cache=False)
 
     nonsquarefree.ensure(7)
     squarefree.ensure(7)
 
     assert nonsquarefree.terms[6] == 12
     assert squarefree.terms[6] == 22
-    assert X000001_POLICY.allows(12)
-    assert not X000000_POLICY.allows(12)
+    assert BIPRIMARY_POLICY.allows(12)
+    assert not SQUAREFREE_SEMIPRIME_POLICY.allows(12)
 
 
 def test_allowing_three_factor_supports_first_changes_nonsquarefree_term_30():
-    biprimary = open_run(registry.resolve("X000001"), use_cache=False)
-    triprimary = open_run(registry.resolve("X000002"), use_cache=False)
+    biprimary = open_run(registry.resolve("X000004"), use_cache=False)
+    triprimary = open_run(registry.resolve("X000005"), use_cache=False)
 
     biprimary.ensure(30)
     triprimary.ensure(30)
@@ -243,12 +242,12 @@ def test_allowing_three_factor_supports_first_changes_nonsquarefree_term_30():
 
 
 def test_squarefree_flag_is_independent_for_three_factor_supports():
-    assert X000004_POLICY.allows(60)  # 2^2 * 3 * 5
-    assert not X000005_POLICY.allows(60)
-    assert X000004_POLICY.allows(30)
-    assert X000005_POLICY.allows(30)
+    assert EXACT_TRIPRIMARY_POLICY.allows(60)  # 2^2 * 3 * 5
+    assert not SQUAREFREE_EXACT_TRIPRIMARY_POLICY.allows(60)
+    assert EXACT_TRIPRIMARY_POLICY.allows(30)
+    assert SQUAREFREE_EXACT_TRIPRIMARY_POLICY.allows(30)
 
-    assert X000002_POLICY.allows(12)  # two distinct prime factors
-    assert not X000003_POLICY.allows(12)
-    assert X000002_POLICY.allows(30)  # three distinct prime factors
-    assert X000003_POLICY.allows(30)
+    assert TRIPRIMARY_POLICY.allows(12)  # two distinct prime factors
+    assert not SQUAREFREE_TRIPRIMARY_POLICY.allows(12)
+    assert TRIPRIMARY_POLICY.allows(30)  # three distinct prime factors
+    assert SQUAREFREE_TRIPRIMARY_POLICY.allows(30)

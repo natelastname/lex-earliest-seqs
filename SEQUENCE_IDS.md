@@ -1,37 +1,63 @@
 # Sequence identifiers
 
-Sequences that have an OEIS entry use their six-digit `A`-number as the canonical ID, for example `A336957`.
+The required `x_number` is the project's primary key. Built-ins get an
+`X` followed by six digits, allocated in the order they join the project.
+Use the next number for a new built-in and keep existing assignments stable.
 
-Sequences that are not on the OEIS use a local six-digit `X`-number as the canonical ID, for example `X000000`. The `oeis` metadata field remains `None` until the sequence receives an actual OEIS entry.
+The optional `oeis` field records the official A-number for the same
+sequence. Leave it as `None` when there is no confirmed OEIS entry.
+Adding an OEIS number, alias, or description does not change the X-number or
+the generator cache key. The CLI and registry accept X-numbers, registered
+OEIS A-numbers, names, and aliases. Use `lex-earliest-seqs info` to see a
+sequence's description and aliases.
 
-## Local X-number assignments
+## Built-in assignments
 
-| ID | Restriction |
-| --- | --- |
-| `X000000` | `omega(n) = 2`, squarefree |
-| `X000001` | `omega(n) = 2`, multiplicity allowed |
-| `X000002` | `omega(n) in {2, 3}`, multiplicity allowed |
-| `X000003` | `omega(n) in {2, 3}`, squarefree |
-| `X000004` | `omega(n) = 3`, multiplicity allowed |
-| `X000005` | `omega(n) = 3`, squarefree |
-| `X000006` | contains at least one prime `p_j` with `2 | j`; other prime factors allowed |
-| `X000007` | contains at least one prime `p_j` with `3 | j`; other prime factors allowed |
-| `X000008` | contains at least one prime `p_j` with `4 | j`; other prime factors allowed |
-| `X000009` | every prime factor lies in `p_1, p_4, p_9, p_16, ...` (square prime indices) |
-| `X000010` | every prime factor lies in `p_1, p_2, p_4, p_8, p_16, ...` (power-of-two prime indices) |
-| `X000011` | every prime factor lies in `p_1, p_4, p_27, p_256, ...` (self-power prime indices) |
-| `X000012` | full-return EW for target pair `(2,3)` |
-| `X000013` | full-return EW for target pair `(2,5)` |
-| `X000014` | full-return EW for target pair `(3,5)` |
+The initial X-numbers follow each current sequence's first registration in
+`master` history. Sequences added together follow their registration order.
+The previous ID column covers the catalog immediately before this change.
 
-Here `omega(n)` denotes the number of **distinct** prime factors. The independent `squarefree` flag controls whether repeated prime exponents are forbidden.
+| X-number | OEIS | Previous ID | Sequence |
+| --- | --- | --- | --- |
+| `X000000` | `A336957` | `A336957` | Enots--Wolley |
+| `X000001` | `A338833` | `A338833` | Binary Enots--Wolley |
+| `X000002` | `A399457` | `A399457` | Forced-squarefree Enots--Wolley |
+| `X000003` | | `X000000` | Squarefree-semiprime EW |
+| `X000004` | `A399694` | `X000001` | Biprimary EW |
+| `X000005` | | `X000002` | Triprimary EW |
+| `X000006` | | `X000004` | Exact-triprimary EW |
+| `X000007` | | `X000003` | Squarefree triprimary EW |
+| `X000008` | | `X000005` | Squarefree exact-triprimary EW |
+| `X000009` | | `X000006` | Every-second-prime EW |
+| `X000010` | | `X000007` | Every-third-prime EW |
+| `X000011` | | `X000008` | Every-fourth-prime EW |
+| `X000012` | | `X000009` | Square-index-prime-only EW |
+| `X000013` | | `X000010` | Power-of-two-index-prime-only EW |
+| `X000014` | | `X000011` | Self-power-index-prime-only EW |
+| `X000015` | | `X000012` | Full-return EW for `(2,3)` |
+| `X000016` | | `X000013` | Full-return EW for `(2,5)` |
+| `X000017` | | `X000014` | Full-return EW for `(3,5)` |
+| `X000018` | `A357578` | `A357578` | XOR-popcount |
 
-`X000006`--`X000008` are the **contains-a-distinguished-prime** family. For parameter `k`, the distinguished prime coordinates are `p_k, p_{2k}, p_{3k}, ...`; a term is eligible when at least one such prime divides it, while all other primes remain legal as cofactors.
+The primary EW variants restrict the number of distinct prime factors to
+`{2}` for biprimary, `{2, 3}` for triprimary, and `{3}` for exact-triprimary.
+The independent squarefree restriction forbids repeated prime factors.
 
-`X000009`--`X000011` are the aggressively thinned **large-gap prime-index-coordinate** variants. Their retained prime indices are respectively `i^2` for `i >= 1`, `2^i` for `i >= 0`, and `i^i` for `i >= 1`. All noninitial prime factors must lie in the selected retained subsequence.
+For the every-`k`th-prime variants, a term must have at least one prime
+factor with index divisible by `k`. Other primes remain legal as cofactors.
+The square, power-of-two, and self-power index variants instead restrict
+every noninitial prime factor to the selected set of prime indices.
 
-`X000012`--`X000014` are the **full-return** family. For a fixed target pair `(p,q)`, ordinary EW is unchanged except when the immediately previous term is target-free. In that state a candidate involving exactly one of `p` or `q` is ineligible: the next candidate involving the target pair must contain both `p` and `q`. A one-sided target candidate can become eligible later once its immediate predecessor touches the target pair. The generator accepts arbitrary distinct prime pairs; only `(2,3)`, `(2,5)`, and `(3,5)` are registered. This one-free-term definition uses definition version 2; caches created by the earlier two-free-term interpretation are intentionally incompatible.
+For full-return EW with target pair `(p,q)`, whenever the previous term is
+divisible by neither `p` nor `q`, a candidate divisible by one of the two
+primes must be divisible by both.
 
-The stride-prime-only generator (`p_1, p_{1+k}, p_{1+2k}, ...`) remains available as an unregistered research utility, but it has no assigned local `X`-numbers. The accidental `X000009`--`X000011` registrations for that family were removed.
+## Upgrading from the previous catalog
 
-No built-in sequences are assigned `X000015`, `X000016`, or `X000017`.
+Python callers use `SequenceDefinition(x_number=...)` and
+`definition.x_number`. Update older X-number references using the table
+above. A-number and alias lookups continue to work.
+
+New caches are written to `v3/Xnnnnnn.pkl` under the configured cache
+directory. Runs compute fresh prefixes in this directory. Old cache files
+remain in their original locations.

@@ -18,9 +18,20 @@ def test_list_command(capsys):
     _run_cli(["list"])
 
     output = capsys.readouterr().out
-    assert "A336957" in output
-    assert "A338833" in output
-    assert "A357578" in output
+    assert "X000000 [A336957]\t" in output
+    assert "X000001 [A338833]\t" in output
+    assert "X000004 [A399694]\t" in output
+    assert "X000018 [A357578]\t" in output
+
+
+def test_info_reports_both_numbers_and_aliases(tmp_path, capsys):
+    _run_cli(["info", "A399694", "--cache-dir", str(tmp_path)])
+
+    output = capsys.readouterr().out
+    assert "x-number: X000004" in output
+    assert "oeis: A399694" in output
+    assert "aliases: biprimary-ew" in output
+    assert "description: " in output
 
 
 def test_info_reports_zero_cached_terms_when_cache_is_absent(tmp_path, capsys):
@@ -71,7 +82,7 @@ def test_terms_command_without_cache(capsys):
         "4\t15",
         "5\t35",
     ]
-    assert "compute A336957:" in captured.err
+    assert "compute X000000:" in captured.err
     assert "5/5 terms (100.0%)" in captured.err
 
 

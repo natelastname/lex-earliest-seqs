@@ -203,7 +203,7 @@ class EveryKthPrimeEnotsWolleyGenerator(FactorRestrictedEnotsWolleyGenerator):
 
 def make_every_kth_prime_enots_wolley_definition(
     *,
-    id: str,
+    x_number: str,
     k: int,
     name: str,
     aliases: tuple[str, ...] = (),
@@ -213,7 +213,7 @@ def make_every_kth_prime_enots_wolley_definition(
     _validate_k(k)
     seed = nth_prime(k)
     return SequenceDefinition[int](
-        id=id,
+        x_number=x_number,
         oeis=None,
         name=name,
         aliases=aliases,
@@ -233,7 +233,7 @@ def make_every_kth_prime_enots_wolley_definition(
 
 
 EVERY_SECOND_PRIME_ENOTS_WOLLEY = make_every_kth_prime_enots_wolley_definition(
-    id="X000006",
+    x_number="X000009",
     k=2,
     name="Every-second-prime Enots--Wolley",
     aliases=(
@@ -246,14 +246,14 @@ EVERY_SECOND_PRIME_ENOTS_WOLLEY = make_every_kth_prime_enots_wolley_definition(
 )
 
 EVERY_THIRD_PRIME_ENOTS_WOLLEY = make_every_kth_prime_enots_wolley_definition(
-    id="X000007",
+    x_number="X000010",
     k=3,
     name="Every-third-prime Enots--Wolley",
     aliases=("every-third-prime-ew", "every-3rd-prime-ew"),
 )
 
 EVERY_FOURTH_PRIME_ENOTS_WOLLEY = make_every_kth_prime_enots_wolley_definition(
-    id="X000008",
+    x_number="X000011",
     k=4,
     name="Every-fourth-prime Enots--Wolley",
     aliases=("every-fourth-prime-ew", "every-4th-prime-ew"),

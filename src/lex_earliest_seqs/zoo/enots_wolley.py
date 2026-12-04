@@ -288,7 +288,7 @@ class EnotsWolleyGenerator:
 
 
 ENOTS_WOLLEY = SequenceDefinition[int](
-    id="A336957",
+    x_number="X000000",
     oeis="A336957",
     name="Enots--Wolley",
     aliases=("ew", "enots-wolley"),

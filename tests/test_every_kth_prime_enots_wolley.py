@@ -68,7 +68,7 @@ def test_every_kth_prime_policy_keeps_other_primes_as_cofactors():
     ("sequence_id", "alias", "k", "expected"),
     [
         (
-            "X000006",
+            "X000009",
             "alternating-prime-ew",
             2,
             [
@@ -105,7 +105,7 @@ def test_every_kth_prime_policy_keeps_other_primes_as_cofactors():
             ],
         ),
         (
-            "X000007",
+            "X000010",
             "every-third-prime-ew",
             3,
             [
@@ -142,7 +142,7 @@ def test_every_kth_prime_policy_keeps_other_primes_as_cofactors():
             ],
         ),
         (
-            "X000008",
+            "X000011",
             "every-fourth-prime-ew",
             4,
             [
@@ -197,9 +197,9 @@ def test_registered_every_kth_prime_prefixes(sequence_id, alias, k, expected):
 
 
 def test_registered_definition_constants_have_expected_ids():
-    assert EVERY_SECOND_PRIME_ENOTS_WOLLEY.id == "X000006"
-    assert EVERY_THIRD_PRIME_ENOTS_WOLLEY.id == "X000007"
-    assert EVERY_FOURTH_PRIME_ENOTS_WOLLEY.id == "X000008"
+    assert EVERY_SECOND_PRIME_ENOTS_WOLLEY.x_number == "X000009"
+    assert EVERY_THIRD_PRIME_ENOTS_WOLLEY.x_number == "X000010"
+    assert EVERY_FOURTH_PRIME_ENOTS_WOLLEY.x_number == "X000011"
 
 
 @pytest.mark.parametrize("k", [2, 3, 4, 5])

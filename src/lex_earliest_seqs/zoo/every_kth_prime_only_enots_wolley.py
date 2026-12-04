@@ -456,7 +456,7 @@ class EveryKthPrimeOnlyEnotsWolleyGenerator:
 
 def make_every_kth_prime_only_enots_wolley_definition(
     *,
-    id: str,
+    x_number: str,
     k: int,
     name: str,
     aliases: tuple[str, ...] = (),
@@ -465,7 +465,7 @@ def make_every_kth_prime_only_enots_wolley_definition(
 
     _validate_k(k)
     return SequenceDefinition[int](
-        id=id,
+        x_number=x_number,
         oeis=None,
         name=name,
         aliases=aliases,
@@ -482,43 +482,3 @@ def make_every_kth_prime_only_enots_wolley_definition(
             "later term must lie in that retained prime subsequence."
         ),
     )
-
-
-EVERY_SECOND_PRIME_ONLY_ENOTS_WOLLEY = make_every_kth_prime_only_enots_wolley_definition(
-    id="X000009",
-    k=2,
-    name="Every-second-prime-only Enots--Wolley",
-    aliases=(
-        "every-second-prime-only-ew",
-        "prime-coordinate-ew-2",
-        "prime-stride-ew-2",
-    ),
-)
-
-EVERY_THIRD_PRIME_ONLY_ENOTS_WOLLEY = make_every_kth_prime_only_enots_wolley_definition(
-    id="X000010",
-    k=3,
-    name="Every-third-prime-only Enots--Wolley",
-    aliases=(
-        "every-third-prime-only-ew",
-        "prime-coordinate-ew-3",
-        "prime-stride-ew-3",
-    ),
-)
-
-EVERY_FOURTH_PRIME_ONLY_ENOTS_WOLLEY = make_every_kth_prime_only_enots_wolley_definition(
-    id="X000011",
-    k=4,
-    name="Every-fourth-prime-only Enots--Wolley",
-    aliases=(
-        "every-fourth-prime-only-ew",
-        "prime-coordinate-ew-4",
-        "prime-stride-ew-4",
-    ),
-)
-
-EVERY_KTH_PRIME_ONLY_ENOTS_WOLLEY_DEFINITIONS = (
-    EVERY_SECOND_PRIME_ONLY_ENOTS_WOLLEY,
-    EVERY_THIRD_PRIME_ONLY_ENOTS_WOLLEY,
-    EVERY_FOURTH_PRIME_ONLY_ENOTS_WOLLEY,
-)

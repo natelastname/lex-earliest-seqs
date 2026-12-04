@@ -1,4 +1,4 @@
-"""Squarefree-semiprime Enots--Wolley sequence (local ID X000000)."""
+"""Squarefree-semiprime Enots--Wolley sequence (local ID X000003)."""
 
 from __future__ import annotations
 
@@ -9,8 +9,8 @@ from .factor_restricted_enots_wolley import (
     make_factor_restricted_enots_wolley_definition,
 )
 
-# X000000 is the omega=2, squarefree member of the finite-omega EW family.
-X000000_POLICY = EWFactorPolicy(
+# X000003 is the omega=2, squarefree member of the finite-omega EW family.
+SQUAREFREE_SEMIPRIME_POLICY = EWFactorPolicy(
     allowed_omega=frozenset({2}),
     squarefree=True,
 )
@@ -48,16 +48,16 @@ _INITIAL_PRIMES = (2, 3, 5, 7, 11, 13, 17, 19, 23)
 
 
 def is_squarefree_semiprime(value: int) -> bool:
-    """Return whether ``value`` satisfies the X000000 factor policy."""
+    """Return whether ``value`` satisfies the X000003 factor policy."""
 
-    return X000000_POLICY.allows(value)
+    return SQUAREFREE_SEMIPRIME_POLICY.allows(value)
 
 
 @dataclass
 class SquarefreeSemiprimeEnotsWolleyGenerator:
-    """Optimized generator for X000000.
+    """Optimized generator for X000003.
 
-    The mathematical restriction is ``X000000_POLICY``. The generic
+    The mathematical restriction is ``SQUAREFREE_SEMIPRIME_POLICY``. The generic
     ``FactorRestrictedEnotsWolleyGenerator`` can generate the same sequence
     directly; this implementation instead uses the proved closed form after
     the 24-term greedy transient.
@@ -69,7 +69,7 @@ class SquarefreeSemiprimeEnotsWolleyGenerator:
     with ``(2*p_k, 3*p_k)`` for even k and the reverse order for odd k.
     """
 
-    policy: EWFactorPolicy = field(default=X000000_POLICY, init=False)
+    policy: EWFactorPolicy = field(default=SQUAREFREE_SEMIPRIME_POLICY, init=False)
     terms: list[int] = field(default_factory=lambda: [1, 2])
     primes: list[int] = field(default_factory=lambda: list(_INITIAL_PRIMES))
 
@@ -118,10 +118,10 @@ class SquarefreeSemiprimeEnotsWolleyGenerator:
 
 
 SQUAREFREE_SEMIPRIME_ENOTS_WOLLEY = make_factor_restricted_enots_wolley_definition(
-    id="X000000",
+    x_number="X000003",
     oeis=None,
     name="Squarefree-semiprime Enots--Wolley",
-    policy=X000000_POLICY,
+    policy=SQUAREFREE_SEMIPRIME_POLICY,
     aliases=(
         "semiprime-ew",
         "squarefree-semiprime-ew",

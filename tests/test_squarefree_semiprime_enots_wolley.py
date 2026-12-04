@@ -7,28 +7,28 @@ from lex_earliest_seqs.zoo.factor_restricted_enots_wolley import (
     ReferenceFactorRestrictedEnotsWolleyGenerator,
 )
 from lex_earliest_seqs.zoo.squarefree_semiprime_enots_wolley import (
-    X000000_POLICY,
+    SQUAREFREE_SEMIPRIME_POLICY,
     SquarefreeSemiprimeEnotsWolleyGenerator,
     is_squarefree_semiprime,
 )
 
 
 def test_squarefree_semiprime_enots_wolley_registry_and_prefix():
-    definition = registry.resolve("X000000")
+    definition = registry.resolve("X000003")
     assert isinstance(definition, FactorRestrictedEnotsWolleyDefinition)
-    assert definition.id == "X000000"
+    assert definition.x_number == "X000003"
     assert definition.oeis is None
     assert definition.generator_version == 2
-    assert definition.factor_policy == X000000_POLICY
+    assert definition.factor_policy == SQUAREFREE_SEMIPRIME_POLICY
     assert registry.resolve("semiprime-ew") is definition
     assert registry.resolve("squarefree-semiprime-enots-wolley") is definition
     assert "prime-exponents" in definition.projections
 
     generator = definition.generator_factory()
     assert isinstance(generator, SquarefreeSemiprimeEnotsWolleyGenerator)
-    assert generator.policy == X000000_POLICY
-    assert X000000_POLICY.allowed_omega == frozenset({2})
-    assert X000000_POLICY.squarefree
+    assert generator.policy == SQUAREFREE_SEMIPRIME_POLICY
+    assert SQUAREFREE_SEMIPRIME_POLICY.allowed_omega == frozenset({2})
+    assert SQUAREFREE_SEMIPRIME_POLICY.squarefree
 
     run = open_run(definition, use_cache=False)
     run.ensure(35)
@@ -73,7 +73,7 @@ def test_squarefree_semiprime_enots_wolley_registry_and_prefix():
 
 def test_x000000_closed_form_matches_independent_reference_through_1000_terms():
     optimized = SquarefreeSemiprimeEnotsWolleyGenerator()
-    reference = ReferenceFactorRestrictedEnotsWolleyGenerator(policy=X000000_POLICY)
+    reference = ReferenceFactorRestrictedEnotsWolleyGenerator(policy=SQUAREFREE_SEMIPRIME_POLICY)
 
     optimized.extend_to(1_000)
     reference.extend_to(1_000)
@@ -87,7 +87,7 @@ def test_x000000_pickle_resume_preserves_closed_form_state():
     restored = pickle.loads(pickle.dumps(optimized))
     restored.extend_to(1_000)
 
-    reference = ReferenceFactorRestrictedEnotsWolleyGenerator(policy=X000000_POLICY)
+    reference = ReferenceFactorRestrictedEnotsWolleyGenerator(policy=SQUAREFREE_SEMIPRIME_POLICY)
     reference.extend_to(1_000)
     assert restored.terms == reference.terms
 

@@ -3,6 +3,7 @@ from dataclasses import dataclass, field
 
 import pytest
 
+from lex_earliest_seqs import registry
 from lex_earliest_seqs.cache import CacheCompatibilityError, load_generator, open_run
 from lex_earliest_seqs.core import SequenceDefinition
 from lex_earliest_seqs.object_space import PositiveIntegers
@@ -37,7 +38,7 @@ def definition(
     generator_factory=HugeIntegerGenerator,
 ) -> SequenceDefinition[int]:
     return SequenceDefinition(
-        id="huge-integers",
+        x_number="X900000",
         name="Huge integers",
         generator_factory=generator_factory,
         generator_version=generator_version,
@@ -55,6 +56,19 @@ def test_pickle_cache_preserves_generator_state_and_arbitrary_precision(tmp_path
     second.ensure(4)
     assert second.terms[-1] == 2**400
     assert second.generator.next_exponent == 500
+
+
+def test_new_x_number_cache_does_not_overwrite_reassigned_legacy_path(tmp_path):
+    old_cache = tmp_path / "X000000.pkl"
+    old_cache.write_bytes(b"legacy squarefree-semiprime cache")
+
+    run = open_run(registry.resolve("A336957"), cache_dir=tmp_path)
+    run.ensure(5)
+    reloaded = open_run(registry.resolve("ew"), cache_dir=tmp_path)
+
+    assert reloaded.cache_path == run.cache_path == tmp_path / "v3" / "X000000.pkl"
+    assert list(reloaded.terms) == [1, 2, 6, 15, 35]
+    assert old_cache.read_bytes() == b"legacy squarefree-semiprime cache"
 
 
 def test_generator_version_mismatch_deletes_cache_and_restarts(tmp_path):

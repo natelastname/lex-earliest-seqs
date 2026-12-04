@@ -303,7 +303,7 @@ class FullReturnEnotsWolleyGenerator(EnotsWolleyGenerator):
 
 def make_full_return_enots_wolley_definition(
     *,
-    id: str,
+    x_number: str,
     p: int,
     q: int,
     name: str | None = None,
@@ -311,7 +311,7 @@ def make_full_return_enots_wolley_definition(
 ) -> SequenceDefinition[int]:
     p, q = _validate_pair(p, q)
     return SequenceDefinition[int](
-        id=id,
+        x_number=x_number,
         oeis=None,
         name=name or f"Full-return Enots--Wolley ({p},{q})",
         aliases=aliases,
@@ -332,13 +332,13 @@ def make_full_return_enots_wolley_definition(
 
 
 FULL_RETURN_EW_2_3 = make_full_return_enots_wolley_definition(
-    id="X000015", p=2, q=3, aliases=("full-return-ew-2-3", "fr-ew-2-3")
+    x_number="X000015", p=2, q=3, aliases=("full-return-ew-2-3", "fr-ew-2-3")
 )
 FULL_RETURN_EW_2_5 = make_full_return_enots_wolley_definition(
-    id="X000016", p=2, q=5, aliases=("full-return-ew-2-5", "fr-ew-2-5")
+    x_number="X000016", p=2, q=5, aliases=("full-return-ew-2-5", "fr-ew-2-5")
 )
 FULL_RETURN_EW_3_5 = make_full_return_enots_wolley_definition(
-    id="X000017", p=3, q=5, aliases=("full-return-ew-3-5", "fr-ew-3-5")
+    x_number="X000017", p=3, q=5, aliases=("full-return-ew-3-5", "fr-ew-3-5")
 )
 
 FULL_RETURN_ENOTS_WOLLEY_DEFINITIONS = (

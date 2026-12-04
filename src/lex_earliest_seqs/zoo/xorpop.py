@@ -69,7 +69,7 @@ class XorpopGenerator:
 
 
 XORPOP = SequenceDefinition[int](
-    id="A357578",
+    x_number="X000018",
     oeis="A357578",
     name="XOR-popcount",
     aliases=("xorpop", "xor-pop"),

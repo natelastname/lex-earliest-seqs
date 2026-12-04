@@ -16,7 +16,7 @@ For a longer biprimary-only run:
 
 ```console
 uv run python scripts/benchmark_factor_restricted.py \
-  --ids X000001 \
+  --ids X000004 \
   --terms 1000 5000 10000 \
   --repeat 3
 ```
@@ -25,7 +25,7 @@ To A/B test eager cross-stream retirement against the previous strategy, which o
 
 ```console
 uv run python scripts/benchmark_factor_restricted.py \
-  --ids X000001 X000002 X000003 X000004 X000005 \
+  --ids X000004 X000005 X000006 X000007 X000008 \
   --terms 1000 5000 10000 \
   --repeat 5 \
   --compare-retirement
@@ -40,6 +40,6 @@ The benchmark:
 5. reports `reference / optimized` as the speedup factor;
 6. with `--compare-retirement`, additionally verifies eager/lazy prefix equality and reports `lazy / eager` timing.
 
-`X000000` is included by default even though its production generator is the stronger theorem-based closed-form implementation. `X000001` through `X000005` exercise the generic persistent-stream engine. The eager/lazy A/B table skips `X000000` because its production implementation does not use the generic stream engine.
+`X000003` is included by default even though its production generator is the stronger theorem-based closed-form implementation. `X000004` through `X000008` exercise the generic persistent-stream engine. The eager/lazy A/B table skips `X000003` because its production implementation does not use the generic stream engine.
 
 Benchmark results are intentionally not used as correctness tests or hard performance gates: absolute timings are machine-dependent, while the optimized/reference equality checks belong in the pytest suite.
